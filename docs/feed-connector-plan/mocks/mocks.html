@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>App Builder: Feed Connector design mocks</title>
+<link rel="stylesheet" href="mocks.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="chevr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="chevl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></symbol>
+  <symbol id="rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 018 8M5 5a14 14 0 0114 14"/><circle cx="6" cy="18" r="1.3"/></symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3l9-16z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5l5 5-5 5"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></symbol>
+  <symbol id="cols" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9H7z"/></symbol>
+  <symbol id="cloudoff" viewBox="0 0 24 24"><path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4.5 4.5 0 01-.5 9H7zM3 3l18 18"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></symbol>
+  <symbol id="grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol>
+  <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
+  <symbol id="package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+</svg>
+
+<header class="frame" id="intro" style="padding-bottom:8px">
+  <div style="font-size:26px;font-weight:700">App Builder: Feed Connector design mocks</div>
+  <p style="color:#b9becb;max-width:900px;line-height:1.55">Mid-fidelity mocks built on the app's existing dark-theme tokens (<code>src/styles.css</code>).
+  Pink pins map to the numbered notes under each frame. All data is illustrative. See <code>../PLAN.md</code> for scope, API and milestones.</p>
+  <ol style="color:#b9becb;columns:3;font-size:13px"><li><a href="#f01">01-listing</a></li><li><a href="#f02">02-create</a></li><li><a href="#f03">03-detail</a></li><li><a href="#f04">04-download</a></li><li><a href="#f05">05-metrics</a></li><li><a href="#f06">06-analytics</a></li><li><a href="#f07">07-firstrun</a></li><li><a href="#f08">08-mobile</a></li><li><a href="#f09">09-kit</a></li></ol>
+</header>
+<section class="frame" id="f01">
+  <div class="frame-head"><span class="frame-id">MOCK 01</span><span class="frame-title">Connector listing (redesigned dashboard)</span><span class="frame-ms">M3 listing · M5 download columns</span></div>
+  <div class="screen" style="height:900px">
+    <div class="nav">
+  <div class="brand"><div class="logo">A</div>App Builder</div>
+  <div class="nav-links">
+    <div class="nav-link active"><svg class="i sm"><use href="#grid"/></svg>Connectors</div>
+    <div class="nav-link "><svg class="i sm"><use href="#chart"/></svg>Analytics</div>
+  </div>
+  <div class="nav-right">
+    <div class="lang"><svg class="i sm"><use href="#globe"/></svg>EN<svg class="i sm"><use href="#chev"/></svg></div>
+    <div class="user"><div class="avatar">S</div>shivam<svg class="i sm"><use href="#chev"/></svg></div>
+  </div>
+</div>
+
+    <div class="content">
+      <div class="row" style="align-items:flex-end;margin-bottom:22px">
+        <div>
+          <h1 style="margin:0;font-size:24px">Feed connectors</h1>
+          <div class="sub" style="margin-top:5px;font-size:13px">24 connectors · 18 ready · 6 drafts</div>
+        </div>
+        <div class="grow"></div>
+        <div class="btn"><svg class="i"><use href="#upload"/></svg>Import / Export<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div>
+      </div>
+      <span class="pin" style="left:1246px;top:104px">7</span>
+
+      <div class="stat-grid" style="margin-bottom:22px">
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#grid"/></svg>Total connectors</div><div class="val">24</div><div class="delta"><span class="up">+3</span> this week</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#checkc"/></svg>Ready to download</div><div class="val">18</div><div class="delta">75% of connectors</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#download"/></svg>Downloads · 30 days</div><div class="val">312</div><div class="delta"><span class="up">▲ 18%</span> vs previous 30 days</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#sparkle"/></svg>Most downloaded</div><div class="val txt">Shopify Orders</div><div class="delta">128 downloads · 30 days</div></div>
+      </div>
+      <span class="pin" style="left:26px;top:180px">1</span>
+
+      <div class="row" style="margin-bottom:14px;gap:12px">
+        <div class="input" style="width:330px"><svg class="i" style="color:var(--muted)"><use href="#search"/></svg><span class="ph">Search name, endpoint or description</span><span class="trail"><span class="kbd">/</span></span></div>
+        <div class="row" style="gap:7px">
+          <span class="chip on">All <b>24</b></span><span class="chip">REST API <b>9</b></span><span class="chip">RSS / Atom <b>5</b></span><span class="chip">Webhook <b>4</b></span><span class="chip">CSV / File <b>4</b></span><span class="chip">Custom <b>2</b></span>
+        </div>
+        <div class="grow"></div>
+        <div class="btn sm">Any status<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn sm">Recently updated<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn sm icon" title="Columns"><svg class="i"><use href="#cols"/></svg></div>
+      </div>
+      <span class="pin" style="left:26px;top:300px">2</span>
+      <span class="pin" style="left:380px;top:259px">3</span>
+
+      <div class="card" style="overflow:hidden">
+        <table class="t">
+          <thead><tr><th style="width:30%">Name</th><th>Type</th><th>Status</th><th class="c">Params</th><th>Downloads · 30d</th><th>Last updated</th><th></th></tr></thead>
+          <tbody id="listing-rows"></tbody>
+        </table>
+        <div class="row" style="padding:11px 16px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)">
+          Showing 1–8 of 24<div class="grow"></div>
+          <span>Rows per page</span><div class="btn sm">8<svg class="i sm"><use href="#chev"/></svg></div>
+          <div class="btn sm icon"><svg class="i"><use href="#chevl"/></svg></div>
+          <div class="btn sm" style="border-color:var(--accent)">1</div><div class="btn sm ghost">2</div><div class="btn sm ghost">3</div>
+          <div class="btn sm icon"><svg class="i"><use href="#chevr"/></svg></div>
+        </div>
+      </div>
+      <span class="pin" style="left:598px;top:338px">4</span>
+      <span class="pin" style="left:904px;top:338px">5</span>
+      <span class="pin" style="left:1212px;top:338px">6</span>
+    </div>
+
+    <div class="menu" style="right:48px;top:486px">
+      <div class="mi"><svg class="i"><use href="#arrow"/></svg>Open</div>
+      <div class="mi hl"><svg class="i"><use href="#copy"/></svg>Duplicate</div>
+      <div class="mi"><svg class="i"><use href="#file"/></svg>Export connector.json</div>
+      <div class="sep"></div>
+      <div class="mi danger"><svg class="i"><use href="#trash"/></svg>Delete…</div>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Stat strip.</b> Workspace health at a glance. The two download tiles light up in M5; until then the strip shows the first two tiles only.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Server-side search</b> (<code>GET /api/connectors?search=</code>, 250 ms debounce). <span class="kbd">/</span> focuses it. Filter, sort and page state live in the URL, so views can be shared and the browser Back button works.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Type chips with counts</b> plus status and sort dropdowns. The Columns toggle (existing feature) becomes an icon button with a localized label.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Status badge.</b> <i>Ready</i> means the endpoint is set and every required parameter has a value. <i>Draft</i> shows the reason in a tooltip, e.g. “Endpoint missing”.</div></div>
+    <div class="n"><span class="pin">5</span><div><b>Downloads column</b> with a 30-day sparkline (M5). Sortable, so the most and least used connectors are easy to find.</div></div>
+    <div class="n"><span class="pin">6</span><div><b>Row actions</b> replace the bare <code>×</code> next to a clickable row. Quick download plus a ⋯ menu (Open, Duplicate, Export, Delete…). Delete opens a confirm dialog instead of the native <code>confirm()</code>.</div></div>
+    <div class="n"><span class="pin">7</span><div><b>One primary action.</b> Export JSON, Export CSV and Import JSON move into a single menu, which leaves “New connector” as the only primary button.</div></div>
+  </div>
+</section>
+
+<section class="frame" id="f02">
+  <div class="frame-head"><span class="frame-id">MOCK 02</span><span class="frame-title">Create connector: guided modal</span><span class="frame-ms">M3</span></div>
+  <div class="screen" style="height:860px">
+    <div class="nav">
+  <div class="brand"><div class="logo">A</div>App Builder</div>
+  <div class="nav-links">
+    <div class="nav-link active"><svg class="i sm"><use href="#grid"/></svg>Connectors</div>
+    <div class="nav-link "><svg class="i sm"><use href="#chart"/></svg>Analytics</div>
+  </div>
+  <div class="nav-right">
+    <div class="lang"><svg class="i sm"><use href="#globe"/></svg>EN<svg class="i sm"><use href="#chev"/></svg></div>
+    <div class="user"><div class="avatar">S</div>shivam<svg class="i sm"><use href="#chev"/></svg></div>
+  </div>
+</div>
+
+    <div class="content">
+      <div class="row" style="align-items:flex-end;margin-bottom:22px">
+        <div><h1 style="margin:0;font-size:24px">Feed connectors</h1><div class="sub" style="margin-top:5px;font-size:13px">24 connectors · 18 ready · 6 drafts</div></div>
+        <div class="grow"></div><div class="btn">Import / Export</div><div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div>
+      </div>
+      <div class="stat-grid" style="margin-bottom:22px"><div class="stat" style="height:96px"></div><div class="stat"></div><div class="stat"></div><div class="stat"></div></div>
+      <div class="card" style="height:520px"></div>
+    </div>
+    <div class="scrim"></div>
+
+    <div class="modal" style="top:70px;width:640px">
+      <div class="modal-h">
+        <div><h2>New feed connector</h2><div class="sub" style="margin-top:4px;font-size:13px">Pick a type to get sensible defaults. You can change everything later.</div></div>
+        <svg class="i x"><use href="#x"/></svg>
+      </div>
+      <div class="modal-b">
+        <div class="field">
+          <label>Name <span class="req">*</span></label>
+          <div class="input focus">Zendesk Tickets<span style="width:1px;height:16px;background:var(--text);margin-left:-6px"></span></div>
+        </div>
+        <span class="pin" style="left:-10px;top:98px">1</span>
+
+        <div class="field">
+          <label>Connector type</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div class="card" style="padding:12px;border-color:var(--accent);background:var(--accent-soft);position:relative">
+              <div class="row" style="gap:8px"><svg class="i" style="color:var(--accent)"><use href="#code"/></svg><b style="font-size:13.5px">REST API</b><span class="checkbox on" style="margin-left:auto;border-radius:50%"><svg class="i sm" style="width:10px;height:10px;stroke-width:3"><use href="#check"/></svg></span></div>
+              <div class="sub" style="margin-top:6px">Poll a JSON/XML HTTP endpoint</div>
+            </div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#rss"/></svg><b style="font-size:13.5px">RSS / Atom</b></div><div class="sub" style="margin-top:6px">Subscribe to a syndication feed</div></div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#zap"/></svg><b style="font-size:13.5px">Webhook</b></div><div class="sub" style="margin-top:6px">Receive pushed events</div></div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#file"/></svg><b style="font-size:13.5px">CSV / File</b></div><div class="sub" style="margin-top:6px">Read a file from a URL or bucket</div></div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#sparkle"/></svg><b style="font-size:13.5px">Custom</b></div><div class="sub" style="margin-top:6px">Start from a blank config</div></div>
+          </div>
+        </div>
+        <span class="pin" style="left:-10px;top:190px">2</span>
+
+        <div class="field">
+          <label>Endpoint / URL</label>
+          <div class="input"><span class="ph">https://api.example.com/v1/resource</span></div>
+          <div class="help">Optional for now. It's required before the connector counts as <i>Ready</i>.</div>
+        </div>
+
+        <div class="card" style="padding:13px 14px;display:flex;gap:12px;align-items:flex-start;background:var(--panel-alt)">
+          <span class="checkbox on" style="margin-top:2px"><svg class="i sm" style="width:11px;height:11px;stroke-width:3"><use href="#check"/></svg></span>
+          <div>
+            <div style="font-size:13.5px;font-weight:600">Add recommended REST API parameters</div>
+            <div class="row" style="gap:6px;margin-top:8px">
+              <span class="badge type mono">base_url</span><span class="badge type mono"><svg class="i sm" style="width:11px"><use href="#lock"/></svg>api_key</span><span class="badge type mono">timeout_ms</span>
+            </div>
+          </div>
+        </div>
+        <span class="pin" style="left:-10px;top:484px">3</span>
+      </div>
+      <div class="modal-f">
+        <span class="sub">Press <span class="kbd">⌘</span> <span class="kbd">↵</span> to create</span>
+        <div class="right"><div class="btn ghost">Cancel</div><div class="btn primary">Create connector</div></div>
+      </div>
+      <span class="pin" style="right:-10px;bottom:18px">4</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Name comes first.</b> Today “+ New App” silently creates <i>“New Feed Connector N”</i> and navigates away, which leaves orphan drafts behind. Validation is inline: required, ≤ 120 chars, and a duplicate-name warning that doesn't block.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Type cards</b> with a one-line description replace the bare dropdown. They're keyboard navigable as a radio group (arrow keys). The endpoint placeholder changes with the selected type.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Preset opt-in</b> reuses <code>src/lib/parameterPresets.ts</code>. It's hidden for <i>Custom</i>, which has no preset. Secret fields show a lock icon.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>One request:</b> <code>POST /api/connectors {name, connectorType, endpoint, applyPreset}</code> returns the full connector, then the app goes to <code>/connectors/:id</code>. On error the modal stays open with a message and the user's input is kept.</div></div>
+  </div>
+</section>
+
+<section class="frame" id="f03">
+  <div class="frame-head"><span class="frame-id">MOCK 03</span><span class="frame-title">Connector detail: Configuration tab</span><span class="frame-ms">M2 layout · M3 autosave to API</span></div>
+  <div class="screen" style="height:950px">
+    <div class="nav">
+  <div class="brand"><div class="logo">A</div>App Builder</div>
+  <div class="nav-links">
+    <div class="nav-link active"><svg class="i sm"><use href="#grid"/></svg>Connectors</div>
+    <div class="nav-link "><svg class="i sm"><use href="#chart"/></svg>Analytics</div>
+  </div>
+  <div class="nav-right">
+    <div class="lang"><svg class="i sm"><use href="#globe"/></svg>EN<svg class="i sm"><use href="#chev"/></svg></div>
+    <div class="user"><div class="avatar">S</div>shivam<svg class="i sm"><use href="#chev"/></svg></div>
+  </div>
+</div>
+
+    <div class="content" style="padding-bottom:0">
+  <div class="sub" style="font-size:12.5px;display:flex;gap:6px;align-items:center">Connectors<svg class="i sm"><use href="#chevr"/></svg><span style="color:var(--text)">Zendesk Tickets</span></div>
+  <div class="row" style="margin-top:10px;align-items:flex-start">
+    <div>
+      <div class="row" style="gap:12px"><h1 style="margin:0;font-size:24px">Zendesk Tickets</h1><span class="badge type">REST API</span><span class="badge draft"><span class="dot"></span>Draft</span></div>
+      <div class="row sub" style="margin-top:8px;font-size:12.5px;gap:8px"><div class="avatar sm">S</div><span>Created by shivam on Nov 21 · Last edited 3 days ago by <span style="color:var(--text)">alex</span></span></div>
+    </div>
+    <div class="grow"></div>
+    <span class="save ok" style="margin-right:6px"><svg class="i sm ic"><use href="#check"/></svg>All changes saved</span>
+    <div class="btn icon"><svg class="i"><use href="#more"/></svg></div>
+    <div class="split"><div class="btn primary"><svg class="i"><use href="#download"/></svg>Download ZIP</div><div class="btn primary"><svg class="i sm"><use href="#chev"/></svg></div></div>
+  </div>
+  <div class="tabs" style="margin-top:20px">
+    <div class="tab active">Configuration</div>
+    <div class="tab ">Downloads <span class="count">41</span></div>
+    <div class="tab ">Activity <span class="count">17</span></div>
+  </div>
+</div>
+
+    <span class="pin" style="left:893px;top:126px">1</span>
+    <span class="pin" style="left:1238px;top:98px">2</span>
+    <span class="pin" style="left:12px;top:194px">3</span>
+
+    <div class="content" style="display:grid;grid-template-columns:1fr 320px;gap:22px;padding-top:22px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-h"><h3>General</h3></div>
+          <div class="card-b" style="display:grid;gap:16px">
+            <div class="field"><label>Name <span class="req">*</span></label><div class="input">Zendesk Tickets</div></div>
+            <div class="field"><label>Description</label><div class="input area">New and updated support tickets for the helpdesk analytics feed.</div></div>
+            <div style="display:grid;grid-template-columns:220px 1fr;gap:14px">
+              <div class="field"><label>Connector type</label><div class="input">REST API<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></div>
+              <div class="field"><label>Endpoint / URL <span class="req">*</span></label><div class="input">https://acme.zendesk.com/api/v2/tickets<span class="trail"><svg class="i sm" style="color:var(--success)"><use href="#checkc"/></svg></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Parameters</h3><span class="count">4</span>
+            <div class="right"><div class="btn sm disabled"><svg class="i sm"><use href="#sparkle"/></svg>REST API preset applied</div><div class="btn sm"><svg class="i sm"><use href="#plus"/></svg>Add parameter</div></div>
+          </div>
+          <table class="t">
+            <thead><tr><th style="width:28px"></th><th>Key</th><th>Value</th><th style="width:120px">Type</th><th class="c" style="width:80px">Required</th><th style="width:36px"></th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">base_url</div></td><td><div class="input" style="height:32px">https://acme.zendesk.com</div></td><td><div class="input" style="height:32px">string<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox on"><svg class="i sm" style="width:11px;stroke-width:3"><use href="#check"/></svg></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">api_key</div></td><td><div class="input error" style="height:32px"><svg class="i sm" style="color:var(--muted)"><use href="#lock"/></svg><span class="ph">Enter secret value</span></div><div class="help err" style="margin-top:4px">Required: needs a value before this connector is Ready</div></td><td><div class="input" style="height:32px">secret<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox on"><svg class="i sm" style="width:11px;stroke-width:3"><use href="#check"/></svg></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">oauth_secret</div></td><td><div class="input" style="height:32px"><svg class="i sm" style="color:var(--muted)"><use href="#lock"/></svg><span style="letter-spacing:2px">••••••••</span><span class="trail"><span class="badge ready" style="height:19px">Set</span><span class="lnk">Replace</span></span></div></td><td><div class="input" style="height:32px">secret<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox"></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">timeout_ms</div></td><td><div class="input" style="height:32px">30000</div></td><td><div class="input" style="height:32px">number<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox"></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <span class="pin" style="left:12px;top:738px">4</span>
+      <span class="pin" style="left:12px;top:811px">5</span>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <div class="card-h"><h3>Readiness</h3><span class="right badge draft">3 of 4</span></div>
+          <div class="card-b" style="padding-top:8px;padding-bottom:10px">
+            <div class="check"><svg class="i ok"><use href="#checkc"/></svg>Name is set</div>
+            <div class="check"><svg class="i ok"><use href="#checkc"/></svg>Endpoint is a valid URL</div>
+            <div class="check"><svg class="i bad"><use href="#alert"/></svg><div>1 required parameter has no value<div class="sub mono" style="margin-top:2px">api_key</div></div></div>
+            <div class="check"><svg class="i ok"><use href="#checkc"/></svg>No duplicate parameter keys</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Downloads</h3><span class="right lnk">View metrics<svg class="i sm"><use href="#arrow"/></svg></span></div>
+          <div class="card-b">
+            <div class="row" style="align-items:flex-end"><div><div style="font-size:24px;font-weight:700">41</div><div class="sub">all time · 9 in last 30 days</div></div><div class="grow"></div><svg id="mini-spark" width="110" height="36"></svg></div>
+            <div class="sub" style="margin-top:12px;display:flex;gap:6px;align-items:center"><svg class="i sm"><use href="#clock"/></svg>Last downloaded 3 days ago by alex · build 4</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Recent activity</h3><span class="right lnk">View all<svg class="i sm"><use href="#arrow"/></svg></span></div>
+          <div class="card-b" style="display:grid;gap:12px;font-size:13px">
+            <div class="row" style="align-items:flex-start"><div class="avatar sm a3">A</div><div><div>Added parameter <span class="mono">oauth_secret</span></div><div class="sub">3 days ago</div></div></div>
+            <div class="row" style="align-items:flex-start"><div class="avatar sm a3">A</div><div><div>Downloaded ZIP (build 4)</div><div class="sub">3 days ago</div></div></div>
+            <div class="row" style="align-items:flex-start"><div class="avatar sm a2">P</div><div><div>Updated endpoint</div><div class="sub">5 days ago</div></div></div>
+          </div>
+        </div>
+      </div>
+      <span class="pin" style="left:1250px;top:262px">6</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Save status.</b> Autosave stays, but it's no longer silent. The indicator cycles through <i>Saving…</i>, <i>All changes saved</i>, <i>Offline, retrying</i> and <i>Conflict</i> (see Mock 09). Text fields save on a 600 ms debounce and on blur.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Download ZIP</b> is the page's primary action. Its dropdown has <i>Download ZIP</i> and <i>Export connector.json</i>. The ⋯ menu has Duplicate and Delete.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Tabs</b> split the long single-column page: Configuration / Downloads (M5) / Activity. The activity log gets its own paginated tab instead of an unbounded table at the bottom.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Inline validation</b> on required parameters that have no value, in words and not only in red. This is the same rule that drives the Draft/Ready badge.</div></div>
+    <div class="n"><span class="pin">5</span><div><b>Secrets are write-only.</b> The API never returns secret values, only <code>hasValue</code>. The user sees “Set” plus <i>Replace</i>. Values are encrypted at rest (see plan, decision D3).</div></div>
+    <div class="n"><span class="pin">6</span><div><b>Sidebar:</b> a readiness checklist (what's blocking Ready), a download summary that links to the Downloads tab, and the 3 most recent activity events. On widths under 1024 px it stacks below the form.</div></div>
+  </div>
+</section>
+
+<section class="frame" id="f04">
+  <div class="frame-head"><span class="frame-id">MOCK 04</span><span class="frame-title">Download as ZIP: package preview</span><span class="frame-ms">M4</span></div>
+  <div class="screen" style="height:840px">
+    <div class="nav">
+  <div class="brand"><div class="logo">A</div>App Builder</div>
+  <div class="nav-links">
+    <div class="nav-link active"><svg class="i sm"><use href="#grid"/></svg>Connectors</div>
+    <div class="nav-link "><svg class="i sm"><use href="#chart"/></svg>Analytics</div>
+  </div>
+  <div class="nav-right">
+    <div class="lang"><svg class="i sm"><use href="#globe"/></svg>EN<svg class="i sm"><use href="#chev"/></svg></div>
+    <div class="user"><div class="avatar">S</div>shivam<svg class="i sm"><use href="#chev"/></svg></div>
+  </div>
+</div>
+
+    <div class="content" style="padding-bottom:0">
+  <div class="sub" style="font-size:12.5px;display:flex;gap:6px;align-items:center">Connectors<svg class="i sm"><use href="#chevr"/></svg><span style="color:var(--text)">Shopify Orders</span></div>
+  <div class="row" style="margin-top:10px;align-items:flex-start">
+    <div>
+      <div class="row" style="gap:12px"><h1 style="margin:0;font-size:24px">Shopify Orders</h1><span class="badge type">REST API</span><span class="badge ready"><span class="dot"></span>Ready</span></div>
+      <div class="row sub" style="margin-top:8px;font-size:12.5px;gap:8px"><div class="avatar sm">S</div><span>Created by shivam on Nov 21 · Last edited 2 hours ago by <span style="color:var(--text)">priya</span></span></div>
+    </div>
+    <div class="grow"></div>
+    <span class="save ok" style="margin-right:6px"><svg class="i sm ic"><use href="#check"/></svg>All changes saved</span>
+    <div class="btn icon"><svg class="i"><use href="#more"/></svg></div>
+    <div class="split"><div class="btn primary"><svg class="i"><use href="#download"/></svg>Download ZIP</div><div class="btn primary"><svg class="i sm"><use href="#chev"/></svg></div></div>
+  </div>
+  <div class="tabs" style="margin-top:20px">
+    <div class="tab active">Configuration</div>
+    <div class="tab ">Downloads <span class="count">412</span></div>
+    <div class="tab ">Activity <span class="count">34</span></div>
+  </div>
+</div>
+
+    <div class="content" style="display:grid;grid-template-columns:1fr 320px;gap:22px;padding-top:22px">
+      <div class="card" style="height:520px"></div><div class="card" style="height:300px"></div>
+    </div>
+    <div class="scrim"></div>
+
+    <div class="modal" style="top:92px;width:600px">
+      <div class="modal-h">
+        <div style="width:38px;height:38px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)"><svg class="i lg"><use href="#package"/></svg></div>
+        <div><h2>Download Shopify Orders</h2><div class="sub" style="margin-top:4px;font-size:13px">ZIP package · <b style="color:var(--text)">build 8</b> · config changed since build 7 (downloaded yesterday)</div></div>
+        <svg class="i x"><use href="#x"/></svg>
+      </div>
+      <div class="modal-b">
+        <div>
+          <div class="row" style="margin-bottom:8px"><span style="font-size:12.5px;color:var(--muted);font-weight:600">Package contents</span><div class="grow"></div><span class="sub">4 files · 5.5 KB</span></div>
+          <div class="tree">
+            <div class="row"><svg class="i sm" style="color:var(--warning)"><use href="#folder"/></svg>shopify-orders/</div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>connector.json<span class="nt">manifest: type, endpoint, parameters, build info</span><span class="sz">2.1 KB</span></div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>parameters.schema.json<span class="nt">JSON Schema for validation</span><span class="sz">1.4 KB</span></div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>.env.example<span class="nt">one line per parameter</span><span class="sz">0.2 KB</span></div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>README.md<span class="nt">setup steps + parameter table</span><span class="sz">1.8 KB</span></div>
+          </div>
+        </div>
+        <span class="pin" style="left:-10px;top:118px">1</span>
+
+        <div class="callout info">
+          <svg class="i ic"><use href="#lock"/></svg>
+          <div><b>Secret values are never included.</b> <span class="mono">api_key</span> is written to <span class="mono">.env.example</span> as an empty placeholder (<span class="mono">API_KEY=</span>), and <span class="mono">connector.json</span> marks it <span class="mono">"secret": true</span>.</div>
+        </div>
+        <span class="pin" style="left:-10px;top:282px">2</span>
+
+        <div class="row" style="gap:10px;font-size:13px">
+          <span class="checkbox on"><svg class="i sm" style="width:11px;stroke-width:3"><use href="#check"/></svg></span>Include generated README.md
+        </div>
+      </div>
+      <div class="modal-f">
+        <span class="sub" style="display:flex;gap:6px;align-items:center"><svg class="i sm"><use href="#info"/></svg>This download will be recorded in download metrics.</span>
+        <div class="right"><div class="btn ghost">Cancel</div><div class="btn primary"><svg class="i"><use href="#download"/></svg>Download ZIP</div></div>
+      </div>
+      <span class="pin" style="right:-10px;bottom:18px">3</span>
+    </div>
+
+    <div class="callout warn" style="position:absolute;z-index:12;left:340px;top:640px;width:600px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+      <svg class="i ic"><use href="#alert"/></svg>
+      <div><b>Variant for Draft connectors:</b> “This connector isn't Ready: 1 required parameter (<span class="mono">api_key</span>) has no value. You can still download it.” The primary button reads <i>Download anyway</i>.</div>
+    </div>
+    <span class="pin" style="left:950px;top:632px">4</span>
+
+    <div class="toast"><svg class="i ic"><use href="#checkc"/></svg>shopify-orders-b8.zip downloaded<span class="lnk" style="margin-left:8px">View metrics</span></div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Preview before download</b> comes from <code>GET /api/connectors/:id/package</code>, which returns the file list, sizes and warnings without counting a download. The user sees exactly what they'll get.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>No secrets in packages, ever.</b> This also fixes a current bug: <code>downloadJSON(app)</code> exports secret values in plaintext. A toggle to include secrets isn't offered in v1. That's decision D4.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Download</b> is generated and streamed by the server: <code>GET /api/connectors/:id/download.zip</code>. A build number is assigned only when the config hash changes. The event is recorded after the response <i>finishes</i>, so aborted downloads don't count.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Draft connectors can still be downloaded</b> but get a warning. The success toast links straight to the new metrics.</div></div>
+  </div>
+</section>
+
+<section class="frame" id="f05">
+  <div class="frame-head"><span class="frame-id">MOCK 05</span><span class="frame-title">Connector detail: Downloads tab (download metrics)</span><span class="frame-ms">M5</span></div>
+  <div class="screen" style="height:1060px">
+    <div class="nav">
+  <div class="brand"><div class="logo">A</div>App Builder</div>
+  <div class="nav-links">
+    <div class="nav-link active"><svg class="i sm"><use href="#grid"/></svg>Connectors</div>
+    <div class="nav-link "><svg class="i sm"><use href="#chart"/></svg>Analytics</div>
+  </div>
+  <div class="nav-right">
+    <div class="lang"><svg class="i sm"><use href="#globe"/></svg>EN<svg class="i sm"><use href="#chev"/></svg></div>
+    <div class="user"><div class="avatar">S</div>shivam<svg class="i sm"><use href="#chev"/></svg></div>
+  </div>
+</div>
+
+    <div class="content" style="padding-bottom:0">
+  <div class="sub" style="font-size:12.5px;display:flex;gap:6px;align-items:center">Connectors<svg class="i sm"><use href="#chevr"/></svg><span style="color:var(--text)">Shopify Orders</span></div>
+  <div class="row" style="margin-top:10px;align-items:flex-start">
+    <div>
+      <div class="row" style="gap:12px"><h1 style="margin:0;font-size:24px">Shopify Orders</h1><span class="badge type">REST API</span><span class="badge ready"><span class="dot"></span>Ready</span></div>
+      <div class="row sub" style="margin-top:8px;font-size:12.5px;gap:8px"><div class="avatar sm">S</div><span>Created by shivam on Nov 21 · Last edited 2 hours ago by <span style="color:var(--text)">priya</span></span></div>
+    </div>
+    <div class="grow"></div>
+    <span class="save ok" style="margin-right:6px"><svg class="i sm ic"><use href="#check"/></svg>All changes saved</span>
+    <div class="btn icon"><svg class="i"><use href="#more"/></svg></div>
+    <div class="split"><div class="btn primary"><svg class="i"><use href="#download"/></svg>Download ZIP</div><div class="btn primary"><svg class="i sm"><use href="#chev"/></svg></div></div>
+  </div>
+  <div class="tabs" style="margin-top:20px">
+    <div class="tab ">Configuration</div>
+    <div class="tab active">Downloads <span class="count">412</span></div>
+    <div class="tab ">Activity <span class="count">34</span></div>
+  </div>
+</div>
+
+    <div class="content" style="padding-top:20px">
+      <div class="row" style="margin-bottom:16px">
+        <div class="seg"><span>7 days</span><span class="on">30 days</span><span>90 days</span><span>All time</span></div>
+        <div class="grow"></div>
+        <span class="sub">Times shown in your local timezone · Updated just now</span>
+        <div class="btn sm"><svg class="i sm"><use href="#download"/></svg>Export CSV</div>
+      </div>
+      <span class="pin" style="left:26px;top:262px">1</span>
+
+      <div class="stat-grid" style="margin-bottom:18px">
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#download"/></svg>Downloads</div><div class="val">128</div><div class="delta"><span class="up">▲ 18%</span> vs previous 30 days (108)</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#users"/></svg>Unique downloaders</div><div class="val">14</div><div class="delta">of 27 active users in the workspace</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#clock"/></svg>Last downloaded</div><div class="val txt">2 hours ago</div><div class="delta">by priya · build 8</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#package"/></svg>On latest build</div><div class="val">27%</div><div class="delta">34 of 128 downloads were build 8</div></div>
+      </div>
+      <span class="pin" style="left:26px;top:318px">2</span>
+
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:18px;margin-bottom:18px">
+        <div class="card">
+          <div class="card-h"><h3>Downloads per day</h3><span class="right sub">Nov 1 – Nov 30</span></div>
+          <div class="card-b" style="position:relative"><svg id="bars" width="800" height="230"></svg></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>By build</h3></div>
+          <div class="card-b" id="by-build" style="display:grid;gap:13px"></div>
+        </div>
+      </div>
+      <span class="pin" style="left:26px;top:440px">3</span>
+      <span class="pin" style="left:1250px;top:420px">4</span>
+
+      <div class="card" style="overflow:hidden">
+        <div class="card-h"><h3>Recent downloads</h3><span class="right lnk">See all 128<svg class="i sm"><use href="#arrow"/></svg></span></div>
+        <table class="t">
+          <thead><tr><th>User</th><th>Build</th><th>Package</th><th class="r">Size</th><th class="r">When</th></tr></thead>
+          <tbody>
+            <tr><td><div class="who"><div class="avatar sm a2">P</div>priya</div></td><td><span class="badge accent">build 8 · latest</span></td><td class="mono sub">shopify-orders-b8.zip</td><td class="r num">5.5 KB</td><td class="r sub">Nov 30, 1:42 PM</td></tr>
+            <tr><td><div class="who"><div class="avatar sm a3">A</div>alex</div></td><td><span class="badge type">build 7</span></td><td class="mono sub">shopify-orders-b7.zip</td><td class="r num">5.4 KB</td><td class="r sub">Nov 29, 6:05 PM</td></tr>
+            <tr><td><div class="who"><div class="avatar sm">S</div>shivam</div></td><td><span class="badge type">build 7</span></td><td class="mono sub">shopify-orders-b7.zip</td><td class="r num">5.4 KB</td><td class="r sub">Nov 29, 9:12 AM</td></tr>
+            <tr><td><div class="who"><div class="avatar sm a4">M</div>maria</div></td><td><span class="badge type">build 6</span></td><td class="mono sub">shopify-orders-b6.zip</td><td class="r num">5.2 KB</td><td class="r sub">Nov 27, 4:30 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="pin" style="left:26px;top:762px">5</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Range selector</b> (7d / 30d / 90d / All) maps to <code>GET /api/connectors/:id/metrics/downloads?range=30d</code>. Days are bucketed server-side in the viewer's timezone (<code>&amp;tz=</code>). Export CSV downloads the raw events.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Four tiles</b>, all defined in the plan's metric glossary. <i>Downloads</i> counts every successful ZIP response. <i>Unique downloaders</i> is distinct users. The delta compares against the previous period of the same length.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Daily bar chart</b> (recharts, which already ships lazy-loaded). Days with zero downloads are filled server-side so gaps are visible. Uses the existing <code>CATEGORICAL</code> palette and has a tooltip on hover.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>By build</b> shows whether people are still pulling older configs. It helps answer “did the team pick up the new endpoint?”</div></div>
+    <div class="n"><span class="pin">5</span><div><b>Recent downloads</b> are paginated with a cursor. The same events also appear in the Activity tab as “Downloaded ZIP (build N)”.</div></div>
+  </div>
+</section>
+
+<section class="frame" id="f06">
+  <div class="frame-head"><span class="frame-id">MOCK 06</span><span class="frame-title">Analytics: workspace download metrics</span><span class="frame-ms">M5</span></div>
+  <div class="screen" style="height:1000px">
+    <div class="nav">
+  <div class="brand"><div class="logo">A</div>App Builder</div>
+  <div class="nav-links">
+    <div class="nav-link "><svg class="i sm"><use href="#grid"/></svg>Connectors</div>
+    <div class="nav-link active"><svg class="i sm"><use href="#chart"/></svg>Analytics</div>
+  </div>
+  <div class="nav-right">
+    <div class="lang"><svg class="i sm"><use href="#globe"/></svg>EN<svg class="i sm"><use href="#chev"/></svg></div>
+    <div class="user"><div class="avatar">S</div>shivam<svg class="i sm"><use href="#chev"/></svg></div>
+  </div>
+</div>
+
+    <div class="content">
+      <div class="row" style="align-items:flex-end">
+        <div><h1 style="margin:0;font-size:24px">Analytics</h1><div class="sub" style="margin-top:5px;font-size:13px">Live metrics for every connector in the workspace.</div></div>
+        <div class="grow"></div>
+        <div class="seg"><span>7 days</span><span class="on">30 days</span><span>90 days</span></div>
+        <div class="btn"><svg class="i"><use href="#download"/></svg>Export report</div>
+      </div>
+      <div class="tabs" style="margin:18px 0 20px">
+        <div class="tab">Configuration</div>
+        <div class="tab active">Downloads</div>
+      </div>
+      <span class="pin" style="left:12px;top:160px">1</span>
+
+      <div class="stat-grid" style="margin-bottom:18px">
+        <div class="stat"><div class="lbl">Total downloads</div><div class="val">312</div><div class="delta"><span class="up">▲ 18%</span> vs previous 30 days</div></div>
+        <div class="stat"><div class="lbl">Unique downloaders</div><div class="val">27</div><div class="delta"><span class="up">▲ 4</span> new this period</div></div>
+        <div class="stat"><div class="lbl">Connectors downloaded</div><div class="val">15 <span style="font-size:15px;color:var(--muted);font-weight:500">/ 24</span></div><div class="delta">9 never downloaded</div></div>
+        <div class="stat"><div class="lbl">Median per connector</div><div class="val">8</div><div class="delta">top connector: 128</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-h"><h3>Downloads over time</h3><div class="right row" style="gap:14px;font-size:12px;color:var(--muted)"><span class="row" style="gap:6px"><span style="width:10px;height:3px;background:#5b8cff;border-radius:2px"></span>This period</span><span class="row" style="gap:6px"><span style="width:10px;height:0;border-top:2px dashed #6b7386"></span>Previous period</span></div></div>
+        <div class="card-b"><svg id="area" width="1160" height="180"></svg></div>
+      </div>
+      <span class="pin" style="left:26px;top:420px">2</span>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <div class="card" style="overflow:hidden">
+          <div class="card-h"><h3>Top connectors</h3><span class="right sub">by downloads · 30 days</span></div>
+          <table class="t">
+            <thead><tr><th style="width:36px">#</th><th>Connector</th><th>Type</th><th>Downloads</th><th class="r">Unique users</th><th class="r">Trend</th></tr></thead>
+            <tbody id="top-rows"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Never downloaded</h3><span class="count">9</span></div>
+          <div class="card-b" style="display:grid;gap:11px;font-size:13px">
+            <div class="row"><span>Stripe Webhook</span><div class="grow"></div><span class="badge draft"><span class="dot"></span>Draft</span></div>
+            <div class="row"><span>Legacy ERP Bridge</span><div class="grow"></div><span class="badge draft"><span class="dot"></span>Draft</span></div>
+            <div class="row"><span>Weather Alerts</span><div class="grow"></div><span class="badge ready"><span class="dot"></span>Ready</span></div>
+            <div class="row"><span>HubSpot Contacts</span><div class="grow"></div><span class="badge ready"><span class="dot"></span>Ready</span></div>
+            <div class="row"><span>Jira Issues</span><div class="grow"></div><span class="badge draft"><span class="dot"></span>Draft</span></div>
+            <div class="sub" style="margin-top:4px">Ready but unused connectors may be candidates for cleanup.</div>
+            <span class="lnk">Show all 9<svg class="i sm"><use href="#arrow"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <span class="pin" style="left:26px;top:640px">3</span>
+      <span class="pin" style="left:1232px;top:640px">4</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Tabs on Analytics.</b> The existing 10 configuration charts move unchanged under <i>Configuration</i>. <i>Downloads</i> is new. Both read from the API, so the numbers are workspace-wide and no longer specific to one browser.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Period-over-period line</b>. The dashed previous-period line makes “is usage growing?” readable without comparing numbers by hand.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Top connectors</b> is a leaderboard with inline bars. Clicking a row opens that connector's Downloads tab.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Never downloaded</b> makes dead weight actionable. Status is shown so Drafts and unused Ready connectors can be told apart.</div></div>
+  </div>
+</section>
+
+<section class="frame" id="f07">
+  <div class="frame-head"><span class="frame-id">MOCK 07</span><span class="frame-title">First run after the database launch: migrate local connectors + empty state</span><span class="frame-ms">M3</span></div>
+  <div class="screen" style="height:680px">
+    <div class="nav">
+  <div class="brand"><div class="logo">A</div>App Builder</div>
+  <div class="nav-links">
+    <div class="nav-link active"><svg class="i sm"><use href="#grid"/></svg>Connectors</div>
+    <div class="nav-link "><svg class="i sm"><use href="#chart"/></svg>Analytics</div>
+  </div>
+  <div class="nav-right">
+    <div class="lang"><svg class="i sm"><use href="#globe"/></svg>EN<svg class="i sm"><use href="#chev"/></svg></div>
+    <div class="user"><div class="avatar">S</div>shivam<svg class="i sm"><use href="#chev"/></svg></div>
+  </div>
+</div>
+
+    <div class="content">
+      <div class="callout info" style="margin-bottom:22px;align-items:center;padding:14px 16px">
+        <svg class="i lg ic"><use href="#cloud"/></svg>
+        <div class="grow"><b>We found 4 connectors saved only in this browser.</b><div class="sub" style="font-size:13px;margin-top:3px;color:#b9becb">Connectors are now stored in your team's workspace. Import these to keep working on them. They'll become visible to everyone on your team. Secret values are included and encrypted on the server.</div></div>
+        <div class="btn ghost">Not now</div>
+        <div class="btn">Review…</div>
+        <div class="btn primary"><svg class="i"><use href="#upload"/></svg>Import 4 connectors</div>
+      </div>
+      <span class="pin" style="left:26px;top:84px">1</span>
+
+      <div class="row" style="align-items:flex-end;margin-bottom:22px">
+        <div><h1 style="margin:0;font-size:24px">Feed connectors</h1><div class="sub" style="margin-top:5px;font-size:13px">No connectors yet</div></div>
+        <div class="grow"></div>
+        <div class="btn"><svg class="i"><use href="#upload"/></svg>Import / Export<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div>
+      </div>
+
+      <div class="card" style="padding:64px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">
+        <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+          <rect x="10" y="18" width="64" height="46" rx="8" stroke="#363c4a" stroke-width="2"/>
+          <rect x="46" y="30" width="64" height="46" rx="8" fill="#161922" stroke="#5b8cff" stroke-width="2"/>
+          <path d="M62 48h32M62 58h20" stroke="#5b8cff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="30" r="3" fill="#363c4a"/><circle cx="34" cy="30" r="3" fill="#363c4a"/>
+          <path d="M78 10v10M73 15h10" stroke="#ff7ad9" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h2 style="margin:18px 0 6px;font-size:18px">Create your first feed connector</h2>
+        <div class="sub" style="font-size:13.5px;max-width:420px;line-height:1.5">A connector describes where a feed lives and which parameters it needs. You can download it as a ZIP package once it's ready.</div>
+        <div class="row" style="margin-top:20px"><div class="btn"><svg class="i"><use href="#upload"/></svg>Import connector.json</div><div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div></div>
+      </div>
+      <span class="pin" style="left:26px;top:300px">2</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>One-time migration.</b> If <code>localStorage['app-builder:apps']</code> has data, the app offers <code>POST /api/connectors/import</code>. “Review…” opens a checklist of connectors to import. After a successful import the local copy is renamed to <code>app-builder:apps:migrated</code>, not deleted, so rollback is possible. “Not now” hides the banner for 7 days.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Real empty state</b> replaces a one-line “no apps” table row. It explains what a connector is and offers both ways in. Search results with no matches get their own variant (“No connectors match ‘zend’”, with a Clear filters button).</div></div>
+  </div>
+</section>
+
+<section class="frame" id="f08">
+  <div class="frame-head"><span class="frame-id">MOCK 08</span><span class="frame-title">Responsive: 390 px listing & detail</span><span class="frame-ms">M2</span></div>
+  <div style="display:flex;gap:40px;align-items:flex-start">
+    <div class="screen" style="width:390px;height:800px;border-radius:28px">
+      <div class="nav" style="padding:0 16px;gap:12px"><svg class="i lg" style="color:var(--muted)"><use href="#menu"/></svg><div class="brand"><div class="logo">A</div>Connectors</div><div class="nav-right"><div class="btn primary icon" style="height:32px"><svg class="i"><use href="#plus"/></svg></div></div></div>
+      <div style="padding:16px">
+        <div class="input"><svg class="i" style="color:var(--muted)"><use href="#search"/></svg><span class="ph">Search connectors</span></div>
+        <div class="row" style="gap:7px;margin:12px -16px 14px 0;overflow:hidden"><span class="chip on">All <b>24</b></span><span class="chip">REST API <b>9</b></span><span class="chip">RSS / Atom <b>5</b></span><span class="chip">Webhook <b>4</b></span></div>
+        <div id="mobile-cards" style="display:grid;gap:10px"></div>
+      </div>
+    </div>
+    <div class="screen" style="width:390px;height:800px;border-radius:28px">
+      <div class="nav" style="padding:0 16px;gap:12px"><svg class="i lg" style="color:var(--muted)"><use href="#chevl"/></svg><div class="brand" style="font-size:14px">Shopify Orders</div><div class="nav-right"><svg class="i" style="color:var(--muted)"><use href="#more"/></svg></div></div>
+      <div style="padding:16px 16px 0">
+        <div class="row" style="gap:8px"><span class="badge type">REST API</span><span class="badge ready"><span class="dot"></span>Ready</span><div class="grow"></div><span class="save ok"><svg class="i sm ic"><use href="#check"/></svg>Saved</span></div>
+        <div class="tabs" style="margin-top:14px;gap:18px"><div class="tab active">Configuration</div><div class="tab">Downloads <span class="count">412</span></div><div class="tab">Activity</div></div>
+      </div>
+      <div style="padding:16px;display:grid;gap:14px">
+        <div class="field"><label>Name</label><div class="input">Shopify Orders</div></div>
+        <div class="field"><label>Connector type</label><div class="input">REST API<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></div>
+        <div class="field"><label>Endpoint / URL</label><div class="input">https://api.shop.com/orders</div></div>
+        <div class="row" style="margin-top:6px"><b style="font-size:14px">Parameters</b><span class="count sub">3</span><div class="grow"></div><span class="lnk"><svg class="i sm"><use href="#plus"/></svg>Add</span></div>
+        <div class="card" style="padding:12px"><div class="row"><span class="mono">base_url</span><span class="badge type" style="height:19px">string</span><div class="grow"></div><span class="sub">required</span></div><div class="sub" style="margin-top:6px">https://api.shop.com</div></div>
+        <div class="card" style="padding:12px"><div class="row"><span class="mono">api_key</span><span class="badge type" style="height:19px"><svg class="i sm" style="width:10px"><use href="#lock"/></svg>secret</span><div class="grow"></div><span class="sub">required</span></div><div class="sub" style="margin-top:6px;letter-spacing:2px">••••••••</div></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 16px 22px;background:var(--panel);border-top:1px solid var(--border)"><div class="btn primary" style="width:100%;justify-content:center;height:42px"><svg class="i"><use href="#download"/></svg>Download ZIP</div></div>
+    </div>
+    <div class="notes" style="grid-template-columns:1fr;flex:1;margin-top:0">
+      <div class="n"><span class="pin">1</span><div><b>Today at 390 px</b> the nav overflows, the toolbar wraps into 4 tall buttons, and the table clips its columns (see <code>current-ui/cur_dashboard_mobile.png</code>).</div></div>
+      <div class="n"><span class="pin">2</span><div><b>Below 720 px</b> the nav collapses to a menu button, and the table switches to stacked cards through a new <code>Table</code> prop <code>mobile="cards"</code>, so every table gets it.</div></div>
+      <div class="n"><span class="pin">3</span><div><b>Chips scroll horizontally</b>. Search stays pinned, and “New connector” becomes an icon button in the top bar.</div></div>
+      <div class="n"><span class="pin">4</span><div><b>Detail page:</b> the sidebar stacks below the form, parameters render as cards (drag handles are hidden; a long-press to reorder can be added later), and the primary action sits in a sticky bottom bar.</div></div>
+      <div class="n"><span class="pin">5</span><div><b>Scope:</b> editing works on mobile but the layout is optimized for desktop. Mobile targets reviewing and downloading. Touch targets are ≥ 40 px.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="frame" id="f09">
+  <div class="frame-head"><span class="frame-id">MOCK 09</span><span class="frame-title">UI kit additions (src/ui): states &amp; patterns used by all milestones</span><span class="frame-ms">M2</span></div>
+  <div class="screen" style="height:640px;padding:28px 32px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;align-content:start">
+    <div style="display:grid;gap:22px;align-content:start">
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Buttons</div>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><div class="btn primary"><svg class="i"><use href="#plus"/></svg>Primary</div><div class="btn">Secondary</div><div class="btn ghost">Ghost</div><div class="btn danger">Delete</div><div class="btn icon"><svg class="i"><use href="#more"/></svg></div><div class="split"><div class="btn primary"><svg class="i"><use href="#download"/></svg>Split</div><div class="btn primary"><svg class="i sm"><use href="#chev"/></svg></div></div><div class="btn disabled">Disabled</div><div class="btn"><svg class="i" style="color:var(--accent)"><use href="#refresh"/></svg>Loading…</div></div></div>
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Badges</div>
+        <div class="row" style="flex-wrap:wrap;gap:8px"><span class="badge ready"><span class="dot"></span>Ready</span><span class="badge draft"><span class="dot"></span>Draft</span><span class="badge type">REST API</span><span class="badge accent">build 8 · latest</span><span class="badge danger">Deleted</span></div></div>
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Save indicator</div>
+        <div style="display:grid;gap:10px">
+          <span class="save busy"><svg class="i sm ic"><use href="#refresh"/></svg>Saving…</span>
+          <span class="save ok"><svg class="i sm ic"><use href="#check"/></svg>All changes saved</span>
+          <span class="save warn"><svg class="i sm"><use href="#cloudoff"/></svg>Offline. Changes will sync when you reconnect</span>
+          <span class="save err"><svg class="i sm"><use href="#alert"/></svg>priya changed this connector. <span class="lnk">Reload</span></span>
+        </div></div>
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Inputs</div>
+        <div style="display:grid;gap:12px">
+          <div class="field"><label>Endpoint / URL <span class="req">*</span></label><div class="input error">api.shop.com/orders</div><div class="help err">Enter a valid URL starting with http://, https:// or s3://</div></div>
+          <div class="field"><label>Name</label><div class="input focus">Shopify Orders</div><div class="help">Shown in the listing and the ZIP folder name.</div></div>
+        </div></div>
+    </div>
+
+    <div style="display:grid;gap:22px;align-content:start">
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Confirm dialog (replaces window.confirm)</div>
+        <div class="card" style="border-color:var(--border-strong);box-shadow:0 16px 50px rgba(0,0,0,.5)">
+          <div style="padding:18px 20px 6px;display:flex;gap:12px"><div style="width:34px;height:34px;border-radius:8px;background:var(--danger-soft);color:var(--danger);display:grid;place-items:center;flex:none"><svg class="i"><use href="#trash"/></svg></div><div><b style="font-size:15px">Delete “Stripe Webhook”?</b><div class="sub" style="margin-top:6px;font-size:13px;line-height:1.5">It will be removed from the workspace for everyone. Its download history is kept for analytics.</div></div></div>
+          <div style="padding:14px 20px;display:flex;gap:8px;justify-content:flex-end"><div class="btn ghost">Cancel</div><div class="btn danger">Delete connector</div></div>
+        </div></div>
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Toasts (aria-live, stackable, action slot)</div>
+        <div style="display:grid;gap:10px">
+          <div class="toast" style="position:static"><svg class="i ic"><use href="#checkc"/></svg>Connector deleted<span class="lnk" style="margin-left:auto">Undo</span></div>
+          <div class="toast err" style="position:static"><svg class="i ic"><use href="#alert"/></svg>Couldn't generate ZIP<span class="lnk" style="margin-left:auto">Retry</span></div>
+        </div></div>
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Tabs &amp; segmented control</div>
+        <div class="tabs"><div class="tab active">Configuration</div><div class="tab">Downloads <span class="count">128</span></div><div class="tab">Activity <span class="count">34</span></div></div>
+        <div style="margin-top:14px" class="seg"><span>7 days</span><span class="on">30 days</span><span>90 days</span><span>All time</span></div></div>
+    </div>
+
+    <div style="display:grid;gap:22px;align-content:start">
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Loading skeleton (list &amp; tiles)</div>
+        <div class="card" style="padding:14px;display:grid;gap:12px" id="skeleton"></div></div>
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">Error state</div>
+        <div class="card" style="padding:22px;text-align:center"><svg class="i lg" style="color:var(--danger)"><use href="#cloudoff"/></svg><div style="font-weight:600;margin-top:8px">Can't reach the server</div><div class="sub" style="margin:6px 0 12px">Your changes are safe. We'll retry automatically.</div><div class="btn sm"><svg class="i sm"><use href="#refresh"/></svg>Try again</div></div></div>
+      <div><div class="sub" style="font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;font-size:11px">New tokens</div>
+        <div class="row" style="gap:8px;flex-wrap:wrap;font-size:11.5px" class="mono">
+          <div style="display:grid;gap:4px;justify-items:center"><span style="width:44px;height:28px;border-radius:6px;background:var(--success)"></span>--success</div>
+          <div style="display:grid;gap:4px;justify-items:center"><span style="width:44px;height:28px;border-radius:6px;background:var(--warning)"></span>--warning</div>
+          <div style="display:grid;gap:4px;justify-items:center"><span style="width:44px;height:28px;border-radius:6px;background:var(--accent)"></span>--accent</div>
+          <div style="display:grid;gap:4px;justify-items:center"><span style="width:44px;height:28px;border-radius:6px;background:var(--danger)"></span>--danger</div>
+          <div style="display:grid;gap:4px;justify-items:center"><span style="width:44px;height:28px;border-radius:6px;background:var(--panel-hover);border:1px solid var(--border)"></span>--panel-hover</div>
+        </div></div>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">A</span><div><b>New primitives</b> in <code>src/ui/</code>: <code>Modal</code>, <code>ConfirmDialog</code>, <code>ToastProvider</code> + <code>useToast()</code> (replaces the <code>notify()</code>/<code>setTimeout</code> pattern copied into 3 pages), <code>Tabs</code>, <code>SegmentedControl</code>, <code>Menu</code>, <code>SplitButton</code>, <code>EmptyState</code>, <code>Skeleton</code>, <code>StatTile</code>, <code>SaveIndicator</code>.</div></div>
+    <div class="n"><span class="pin">B</span><div><b>Accessibility baseline:</b> focus-visible rings, a focus trap in modals plus Esc to close, <code>aria-live="polite"</code> toasts, and icon buttons that have <code>aria-label</code>. Colour is never the only signal: badges and validation always carry text. This follows the chart convention the repo already uses.</div></div>
+  </div>
+</section>
+
+<script src="mocks.js"></script>
+</body></html>

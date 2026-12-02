@@ -1,0 +1,62 @@
+<section class="frame" id="f06">
+  <div class="frame-head"><span class="frame-id">MOCK 06</span><span class="frame-title">Analytics: workspace download metrics</span><span class="frame-ms">M5</span></div>
+  <div class="screen" style="height:1000px">
+    {{NAV:A}}
+    <div class="content">
+      <div class="row" style="align-items:flex-end">
+        <div><h1 style="margin:0;font-size:24px">Analytics</h1><div class="sub" style="margin-top:5px;font-size:13px">Live metrics for every connector in the workspace.</div></div>
+        <div class="grow"></div>
+        <div class="seg"><span>7 days</span><span class="on">30 days</span><span>90 days</span></div>
+        <div class="btn"><svg class="i"><use href="#download"/></svg>Export report</div>
+      </div>
+      <div class="tabs" style="margin:18px 0 20px">
+        <div class="tab">Configuration</div>
+        <div class="tab active">Downloads</div>
+      </div>
+      <span class="pin" style="left:12px;top:160px">1</span>
+
+      <div class="stat-grid" style="margin-bottom:18px">
+        <div class="stat"><div class="lbl">Total downloads</div><div class="val">312</div><div class="delta"><span class="up">▲ 18%</span> vs previous 30 days</div></div>
+        <div class="stat"><div class="lbl">Unique downloaders</div><div class="val">27</div><div class="delta"><span class="up">▲ 4</span> new this period</div></div>
+        <div class="stat"><div class="lbl">Connectors downloaded</div><div class="val">15 <span style="font-size:15px;color:var(--muted);font-weight:500">/ 24</span></div><div class="delta">9 never downloaded</div></div>
+        <div class="stat"><div class="lbl">Median per connector</div><div class="val">8</div><div class="delta">top connector: 128</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-h"><h3>Downloads over time</h3><div class="right row" style="gap:14px;font-size:12px;color:var(--muted)"><span class="row" style="gap:6px"><span style="width:10px;height:3px;background:#5b8cff;border-radius:2px"></span>This period</span><span class="row" style="gap:6px"><span style="width:10px;height:0;border-top:2px dashed #6b7386"></span>Previous period</span></div></div>
+        <div class="card-b"><svg id="area" width="1160" height="180"></svg></div>
+      </div>
+      <span class="pin" style="left:26px;top:420px">2</span>
+
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <div class="card" style="overflow:hidden">
+          <div class="card-h"><h3>Top connectors</h3><span class="right sub">by downloads · 30 days</span></div>
+          <table class="t">
+            <thead><tr><th style="width:36px">#</th><th>Connector</th><th>Type</th><th>Downloads</th><th class="r">Unique users</th><th class="r">Trend</th></tr></thead>
+            <tbody id="top-rows"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Never downloaded</h3><span class="count">9</span></div>
+          <div class="card-b" style="display:grid;gap:11px;font-size:13px">
+            <div class="row"><span>Stripe Webhook</span><div class="grow"></div><span class="badge draft"><span class="dot"></span>Draft</span></div>
+            <div class="row"><span>Legacy ERP Bridge</span><div class="grow"></div><span class="badge draft"><span class="dot"></span>Draft</span></div>
+            <div class="row"><span>Weather Alerts</span><div class="grow"></div><span class="badge ready"><span class="dot"></span>Ready</span></div>
+            <div class="row"><span>HubSpot Contacts</span><div class="grow"></div><span class="badge ready"><span class="dot"></span>Ready</span></div>
+            <div class="row"><span>Jira Issues</span><div class="grow"></div><span class="badge draft"><span class="dot"></span>Draft</span></div>
+            <div class="sub" style="margin-top:4px">Ready but unused connectors may be candidates for cleanup.</div>
+            <span class="lnk">Show all 9<svg class="i sm"><use href="#arrow"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <span class="pin" style="left:26px;top:640px">3</span>
+      <span class="pin" style="left:1232px;top:640px">4</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Tabs on Analytics.</b> The existing 10 configuration charts move unchanged under <i>Configuration</i>. <i>Downloads</i> is new. Both read from the API, so the numbers are workspace-wide and no longer specific to one browser.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Period-over-period line</b>. The dashed previous-period line makes “is usage growing?” readable without comparing numbers by hand.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Top connectors</b> is a leaderboard with inline bars. Clicking a row opens that connector's Downloads tab.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Never downloaded</b> makes dead weight actionable. Status is shown so Drafts and unused Ready connectors can be told apart.</div></div>
+  </div>
+</section>

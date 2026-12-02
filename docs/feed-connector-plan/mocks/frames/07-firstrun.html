@@ -1,0 +1,41 @@
+<section class="frame" id="f07">
+  <div class="frame-head"><span class="frame-id">MOCK 07</span><span class="frame-title">First run after the database launch: migrate local connectors + empty state</span><span class="frame-ms">M3</span></div>
+  <div class="screen" style="height:680px">
+    {{NAV:C}}
+    <div class="content">
+      <div class="callout info" style="margin-bottom:22px;align-items:center;padding:14px 16px">
+        <svg class="i lg ic"><use href="#cloud"/></svg>
+        <div class="grow"><b>We found 4 connectors saved only in this browser.</b><div class="sub" style="font-size:13px;margin-top:3px;color:#b9becb">Connectors are now stored in your team's workspace. Import these to keep working on them. They'll become visible to everyone on your team. Secret values are included and encrypted on the server.</div></div>
+        <div class="btn ghost">Not now</div>
+        <div class="btn">Review…</div>
+        <div class="btn primary"><svg class="i"><use href="#upload"/></svg>Import 4 connectors</div>
+      </div>
+      <span class="pin" style="left:26px;top:84px">1</span>
+
+      <div class="row" style="align-items:flex-end;margin-bottom:22px">
+        <div><h1 style="margin:0;font-size:24px">Feed connectors</h1><div class="sub" style="margin-top:5px;font-size:13px">No connectors yet</div></div>
+        <div class="grow"></div>
+        <div class="btn"><svg class="i"><use href="#upload"/></svg>Import / Export<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div>
+      </div>
+
+      <div class="card" style="padding:64px 20px;display:flex;flex-direction:column;align-items:center;text-align:center">
+        <svg width="120" height="90" viewBox="0 0 120 90" fill="none">
+          <rect x="10" y="18" width="64" height="46" rx="8" stroke="#363c4a" stroke-width="2"/>
+          <rect x="46" y="30" width="64" height="46" rx="8" fill="#161922" stroke="#5b8cff" stroke-width="2"/>
+          <path d="M62 48h32M62 58h20" stroke="#5b8cff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="30" r="3" fill="#363c4a"/><circle cx="34" cy="30" r="3" fill="#363c4a"/>
+          <path d="M78 10v10M73 15h10" stroke="#ff7ad9" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h2 style="margin:18px 0 6px;font-size:18px">Create your first feed connector</h2>
+        <div class="sub" style="font-size:13.5px;max-width:420px;line-height:1.5">A connector describes where a feed lives and which parameters it needs. You can download it as a ZIP package once it's ready.</div>
+        <div class="row" style="margin-top:20px"><div class="btn"><svg class="i"><use href="#upload"/></svg>Import connector.json</div><div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div></div>
+      </div>
+      <span class="pin" style="left:26px;top:300px">2</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>One-time migration.</b> If <code>localStorage['app-builder:apps']</code> has data, the app offers <code>POST /api/connectors/import</code>. “Review…” opens a checklist of connectors to import. After a successful import the local copy is renamed to <code>app-builder:apps:migrated</code>, not deleted, so rollback is possible. “Not now” hides the banner for 7 days.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Real empty state</b> replaces a one-line “no apps” table row. It explains what a connector is and offers both ways in. Search results with no matches get their own variant (“No connectors match ‘zend’”, with a Clear filters button).</div></div>
+  </div>
+</section>

@@ -1,0 +1,73 @@
+<section class="frame" id="f01">
+  <div class="frame-head"><span class="frame-id">MOCK 01</span><span class="frame-title">Connector listing (redesigned dashboard)</span><span class="frame-ms">M3 listing · M5 download columns</span></div>
+  <div class="screen" style="height:900px">
+    {{NAV:C}}
+    <div class="content">
+      <div class="row" style="align-items:flex-end;margin-bottom:22px">
+        <div>
+          <h1 style="margin:0;font-size:24px">Feed connectors</h1>
+          <div class="sub" style="margin-top:5px;font-size:13px">24 connectors · 18 ready · 6 drafts</div>
+        </div>
+        <div class="grow"></div>
+        <div class="btn"><svg class="i"><use href="#upload"/></svg>Import / Export<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div>
+      </div>
+      <span class="pin" style="left:1246px;top:104px">7</span>
+
+      <div class="stat-grid" style="margin-bottom:22px">
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#grid"/></svg>Total connectors</div><div class="val">24</div><div class="delta"><span class="up">+3</span> this week</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#checkc"/></svg>Ready to download</div><div class="val">18</div><div class="delta">75% of connectors</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#download"/></svg>Downloads · 30 days</div><div class="val">312</div><div class="delta"><span class="up">▲ 18%</span> vs previous 30 days</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#sparkle"/></svg>Most downloaded</div><div class="val txt">Shopify Orders</div><div class="delta">128 downloads · 30 days</div></div>
+      </div>
+      <span class="pin" style="left:26px;top:180px">1</span>
+
+      <div class="row" style="margin-bottom:14px;gap:12px">
+        <div class="input" style="width:330px"><svg class="i" style="color:var(--muted)"><use href="#search"/></svg><span class="ph">Search name, endpoint or description</span><span class="trail"><span class="kbd">/</span></span></div>
+        <div class="row" style="gap:7px">
+          <span class="chip on">All <b>24</b></span><span class="chip">REST API <b>9</b></span><span class="chip">RSS / Atom <b>5</b></span><span class="chip">Webhook <b>4</b></span><span class="chip">CSV / File <b>4</b></span><span class="chip">Custom <b>2</b></span>
+        </div>
+        <div class="grow"></div>
+        <div class="btn sm">Any status<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn sm">Recently updated<svg class="i sm"><use href="#chev"/></svg></div>
+        <div class="btn sm icon" title="Columns"><svg class="i"><use href="#cols"/></svg></div>
+      </div>
+      <span class="pin" style="left:26px;top:300px">2</span>
+      <span class="pin" style="left:380px;top:259px">3</span>
+
+      <div class="card" style="overflow:hidden">
+        <table class="t">
+          <thead><tr><th style="width:30%">Name</th><th>Type</th><th>Status</th><th class="c">Params</th><th>Downloads · 30d</th><th>Last updated</th><th></th></tr></thead>
+          <tbody id="listing-rows"></tbody>
+        </table>
+        <div class="row" style="padding:11px 16px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)">
+          Showing 1–8 of 24<div class="grow"></div>
+          <span>Rows per page</span><div class="btn sm">8<svg class="i sm"><use href="#chev"/></svg></div>
+          <div class="btn sm icon"><svg class="i"><use href="#chevl"/></svg></div>
+          <div class="btn sm" style="border-color:var(--accent)">1</div><div class="btn sm ghost">2</div><div class="btn sm ghost">3</div>
+          <div class="btn sm icon"><svg class="i"><use href="#chevr"/></svg></div>
+        </div>
+      </div>
+      <span class="pin" style="left:598px;top:338px">4</span>
+      <span class="pin" style="left:904px;top:338px">5</span>
+      <span class="pin" style="left:1212px;top:338px">6</span>
+    </div>
+
+    <div class="menu" style="right:48px;top:486px">
+      <div class="mi"><svg class="i"><use href="#arrow"/></svg>Open</div>
+      <div class="mi hl"><svg class="i"><use href="#copy"/></svg>Duplicate</div>
+      <div class="mi"><svg class="i"><use href="#file"/></svg>Export connector.json</div>
+      <div class="sep"></div>
+      <div class="mi danger"><svg class="i"><use href="#trash"/></svg>Delete…</div>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Stat strip.</b> Workspace health at a glance. The two download tiles light up in M5; until then the strip shows the first two tiles only.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Server-side search</b> (<code>GET /api/connectors?search=</code>, 250 ms debounce). <span class="kbd">/</span> focuses it. Filter, sort and page state live in the URL, so views can be shared and the browser Back button works.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Type chips with counts</b> plus status and sort dropdowns. The Columns toggle (existing feature) becomes an icon button with a localized label.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Status badge.</b> <i>Ready</i> means the endpoint is set and every required parameter has a value. <i>Draft</i> shows the reason in a tooltip, e.g. “Endpoint missing”.</div></div>
+    <div class="n"><span class="pin">5</span><div><b>Downloads column</b> with a 30-day sparkline (M5). Sortable, so the most and least used connectors are easy to find.</div></div>
+    <div class="n"><span class="pin">6</span><div><b>Row actions</b> replace the bare <code>×</code> next to a clickable row. Quick download plus a ⋯ menu (Open, Duplicate, Export, Delete…). Delete opens a confirm dialog instead of the native <code>confirm()</code>.</div></div>
+    <div class="n"><span class="pin">7</span><div><b>One primary action.</b> Export JSON, Export CSV and Import JSON move into a single menu, which leaves “New connector” as the only primary button.</div></div>
+  </div>
+</section>

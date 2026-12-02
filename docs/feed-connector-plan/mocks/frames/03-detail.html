@@ -1,0 +1,79 @@
+<section class="frame" id="f03">
+  <div class="frame-head"><span class="frame-id">MOCK 03</span><span class="frame-title">Connector detail: Configuration tab</span><span class="frame-ms">M2 layout · M3 autosave to API</span></div>
+  <div class="screen" style="height:950px">
+    {{NAV:C}}
+    {{DETAILHEAD:Zendesk Tickets|<span class="badge draft"><span class="dot"></span>Draft</span>|<div class="avatar sm">S</div><span>Created by shivam on Nov 21 · Last edited 3 days ago by <span style="color:var(--text)">alex</span></span>|<span class="save ok" style="margin-right:6px"><svg class="i sm ic"><use href="#check"/></svg>All changes saved</span>|active||41|17}}
+    <span class="pin" style="left:893px;top:126px">1</span>
+    <span class="pin" style="left:1238px;top:98px">2</span>
+    <span class="pin" style="left:12px;top:194px">3</span>
+
+    <div class="content" style="display:grid;grid-template-columns:1fr 320px;gap:22px;padding-top:22px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="card">
+          <div class="card-h"><h3>General</h3></div>
+          <div class="card-b" style="display:grid;gap:16px">
+            <div class="field"><label>Name <span class="req">*</span></label><div class="input">Zendesk Tickets</div></div>
+            <div class="field"><label>Description</label><div class="input area">New and updated support tickets for the helpdesk analytics feed.</div></div>
+            <div style="display:grid;grid-template-columns:220px 1fr;gap:14px">
+              <div class="field"><label>Connector type</label><div class="input">REST API<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></div>
+              <div class="field"><label>Endpoint / URL <span class="req">*</span></label><div class="input">https://acme.zendesk.com/api/v2/tickets<span class="trail"><svg class="i sm" style="color:var(--success)"><use href="#checkc"/></svg></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Parameters</h3><span class="count">4</span>
+            <div class="right"><div class="btn sm disabled"><svg class="i sm"><use href="#sparkle"/></svg>REST API preset applied</div><div class="btn sm"><svg class="i sm"><use href="#plus"/></svg>Add parameter</div></div>
+          </div>
+          <table class="t">
+            <thead><tr><th style="width:28px"></th><th>Key</th><th>Value</th><th style="width:120px">Type</th><th class="c" style="width:80px">Required</th><th style="width:36px"></th></tr></thead>
+            <tbody>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">base_url</div></td><td><div class="input" style="height:32px">https://acme.zendesk.com</div></td><td><div class="input" style="height:32px">string<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox on"><svg class="i sm" style="width:11px;stroke-width:3"><use href="#check"/></svg></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">api_key</div></td><td><div class="input error" style="height:32px"><svg class="i sm" style="color:var(--muted)"><use href="#lock"/></svg><span class="ph">Enter secret value</span></div><div class="help err" style="margin-top:4px">Required: needs a value before this connector is Ready</div></td><td><div class="input" style="height:32px">secret<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox on"><svg class="i sm" style="width:11px;stroke-width:3"><use href="#check"/></svg></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">oauth_secret</div></td><td><div class="input" style="height:32px"><svg class="i sm" style="color:var(--muted)"><use href="#lock"/></svg><span style="letter-spacing:2px">••••••••</span><span class="trail"><span class="badge ready" style="height:19px">Set</span><span class="lnk">Replace</span></span></div></td><td><div class="input" style="height:32px">secret<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox"></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+              <tr><td style="color:var(--faint)"><svg class="i"><use href="#grip"/></svg></td><td><div class="input mono" style="height:32px">timeout_ms</div></td><td><div class="input" style="height:32px">30000</div></td><td><div class="input" style="height:32px">number<span class="trail"><svg class="i sm"><use href="#chev"/></svg></span></div></td><td class="c"><span class="checkbox"></span></td><td style="color:var(--muted)"><svg class="i"><use href="#trash"/></svg></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <span class="pin" style="left:12px;top:738px">4</span>
+      <span class="pin" style="left:12px;top:811px">5</span>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <div class="card-h"><h3>Readiness</h3><span class="right badge draft">3 of 4</span></div>
+          <div class="card-b" style="padding-top:8px;padding-bottom:10px">
+            <div class="check"><svg class="i ok"><use href="#checkc"/></svg>Name is set</div>
+            <div class="check"><svg class="i ok"><use href="#checkc"/></svg>Endpoint is a valid URL</div>
+            <div class="check"><svg class="i bad"><use href="#alert"/></svg><div>1 required parameter has no value<div class="sub mono" style="margin-top:2px">api_key</div></div></div>
+            <div class="check"><svg class="i ok"><use href="#checkc"/></svg>No duplicate parameter keys</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Downloads</h3><span class="right lnk">View metrics<svg class="i sm"><use href="#arrow"/></svg></span></div>
+          <div class="card-b">
+            <div class="row" style="align-items:flex-end"><div><div style="font-size:24px;font-weight:700">41</div><div class="sub">all time · 9 in last 30 days</div></div><div class="grow"></div><svg id="mini-spark" width="110" height="36"></svg></div>
+            <div class="sub" style="margin-top:12px;display:flex;gap:6px;align-items:center"><svg class="i sm"><use href="#clock"/></svg>Last downloaded 3 days ago by alex · build 4</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Recent activity</h3><span class="right lnk">View all<svg class="i sm"><use href="#arrow"/></svg></span></div>
+          <div class="card-b" style="display:grid;gap:12px;font-size:13px">
+            <div class="row" style="align-items:flex-start"><div class="avatar sm a3">A</div><div><div>Added parameter <span class="mono">oauth_secret</span></div><div class="sub">3 days ago</div></div></div>
+            <div class="row" style="align-items:flex-start"><div class="avatar sm a3">A</div><div><div>Downloaded ZIP (build 4)</div><div class="sub">3 days ago</div></div></div>
+            <div class="row" style="align-items:flex-start"><div class="avatar sm a2">P</div><div><div>Updated endpoint</div><div class="sub">5 days ago</div></div></div>
+          </div>
+        </div>
+      </div>
+      <span class="pin" style="left:1250px;top:262px">6</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Save status.</b> Autosave stays, but it's no longer silent. The indicator cycles through <i>Saving…</i>, <i>All changes saved</i>, <i>Offline, retrying</i> and <i>Conflict</i> (see Mock 09). Text fields save on a 600 ms debounce and on blur.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Download ZIP</b> is the page's primary action. Its dropdown has <i>Download ZIP</i> and <i>Export connector.json</i>. The ⋯ menu has Duplicate and Delete.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Tabs</b> split the long single-column page: Configuration / Downloads (M5) / Activity. The activity log gets its own paginated tab instead of an unbounded table at the bottom.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Inline validation</b> on required parameters that have no value, in words and not only in red. This is the same rule that drives the Draft/Ready badge.</div></div>
+    <div class="n"><span class="pin">5</span><div><b>Secrets are write-only.</b> The API never returns secret values, only <code>hasValue</code>. The user sees “Set” plus <i>Replace</i>. Values are encrypted at rest (see plan, decision D3).</div></div>
+    <div class="n"><span class="pin">6</span><div><b>Sidebar:</b> a readiness checklist (what's blocking Ready), a download summary that links to the Downloads tab, and the 3 most recent activity events. On widths under 1024 px it stacks below the form.</div></div>
+  </div>
+</section>

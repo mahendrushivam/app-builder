@@ -1,0 +1,61 @@
+<section class="frame" id="f04">
+  <div class="frame-head"><span class="frame-id">MOCK 04</span><span class="frame-title">Download as ZIP: package preview</span><span class="frame-ms">M4</span></div>
+  <div class="screen" style="height:840px">
+    {{NAV:C}}
+    {{DETAILHEAD:Shopify Orders|<span class="badge ready"><span class="dot"></span>Ready</span>|<div class="avatar sm">S</div><span>Created by shivam on Nov 21 · Last edited 2 hours ago by <span style="color:var(--text)">priya</span></span>|<span class="save ok" style="margin-right:6px"><svg class="i sm ic"><use href="#check"/></svg>All changes saved</span>|active||412|34}}
+    <div class="content" style="display:grid;grid-template-columns:1fr 320px;gap:22px;padding-top:22px">
+      <div class="card" style="height:520px"></div><div class="card" style="height:300px"></div>
+    </div>
+    <div class="scrim"></div>
+
+    <div class="modal" style="top:92px;width:600px">
+      <div class="modal-h">
+        <div style="width:38px;height:38px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)"><svg class="i lg"><use href="#package"/></svg></div>
+        <div><h2>Download Shopify Orders</h2><div class="sub" style="margin-top:4px;font-size:13px">ZIP package · <b style="color:var(--text)">build 8</b> · config changed since build 7 (downloaded yesterday)</div></div>
+        <svg class="i x"><use href="#x"/></svg>
+      </div>
+      <div class="modal-b">
+        <div>
+          <div class="row" style="margin-bottom:8px"><span style="font-size:12.5px;color:var(--muted);font-weight:600">Package contents</span><div class="grow"></div><span class="sub">4 files · 5.5 KB</span></div>
+          <div class="tree">
+            <div class="row"><svg class="i sm" style="color:var(--warning)"><use href="#folder"/></svg>shopify-orders/</div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>connector.json<span class="nt">manifest: type, endpoint, parameters, build info</span><span class="sz">2.1 KB</span></div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>parameters.schema.json<span class="nt">JSON Schema for validation</span><span class="sz">1.4 KB</span></div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>.env.example<span class="nt">one line per parameter</span><span class="sz">0.2 KB</span></div>
+            <div class="row ind"><svg class="i sm" style="color:var(--accent)"><use href="#file"/></svg>README.md<span class="nt">setup steps + parameter table</span><span class="sz">1.8 KB</span></div>
+          </div>
+        </div>
+        <span class="pin" style="left:-10px;top:118px">1</span>
+
+        <div class="callout info">
+          <svg class="i ic"><use href="#lock"/></svg>
+          <div><b>Secret values are never included.</b> <span class="mono">api_key</span> is written to <span class="mono">.env.example</span> as an empty placeholder (<span class="mono">API_KEY=</span>), and <span class="mono">connector.json</span> marks it <span class="mono">"secret": true</span>.</div>
+        </div>
+        <span class="pin" style="left:-10px;top:282px">2</span>
+
+        <div class="row" style="gap:10px;font-size:13px">
+          <span class="checkbox on"><svg class="i sm" style="width:11px;stroke-width:3"><use href="#check"/></svg></span>Include generated README.md
+        </div>
+      </div>
+      <div class="modal-f">
+        <span class="sub" style="display:flex;gap:6px;align-items:center"><svg class="i sm"><use href="#info"/></svg>This download will be recorded in download metrics.</span>
+        <div class="right"><div class="btn ghost">Cancel</div><div class="btn primary"><svg class="i"><use href="#download"/></svg>Download ZIP</div></div>
+      </div>
+      <span class="pin" style="right:-10px;bottom:18px">3</span>
+    </div>
+
+    <div class="callout warn" style="position:absolute;z-index:12;left:340px;top:640px;width:600px;box-shadow:0 10px 30px rgba(0,0,0,.5)">
+      <svg class="i ic"><use href="#alert"/></svg>
+      <div><b>Variant for Draft connectors:</b> “This connector isn't Ready: 1 required parameter (<span class="mono">api_key</span>) has no value. You can still download it.” The primary button reads <i>Download anyway</i>.</div>
+    </div>
+    <span class="pin" style="left:950px;top:632px">4</span>
+
+    <div class="toast"><svg class="i ic"><use href="#checkc"/></svg>shopify-orders-b8.zip downloaded<span class="lnk" style="margin-left:8px">View metrics</span></div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Preview before download</b> comes from <code>GET /api/connectors/:id/package</code>, which returns the file list, sizes and warnings without counting a download. The user sees exactly what they'll get.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>No secrets in packages, ever.</b> This also fixes a current bug: <code>downloadJSON(app)</code> exports secret values in plaintext. A toggle to include secrets isn't offered in v1. That's decision D4.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Download</b> is generated and streamed by the server: <code>GET /api/connectors/:id/download.zip</code>. A build number is assigned only when the config hash changes. The event is recorded after the response <i>finishes</i>, so aborted downloads don't count.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>Draft connectors can still be downloaded</b> but get a warning. The success toast links straight to the new metrics.</div></div>
+  </div>
+</section>

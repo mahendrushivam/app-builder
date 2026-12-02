@@ -1,0 +1,72 @@
+<section class="frame" id="f02">
+  <div class="frame-head"><span class="frame-id">MOCK 02</span><span class="frame-title">Create connector: guided modal</span><span class="frame-ms">M3</span></div>
+  <div class="screen" style="height:860px">
+    {{NAV:C}}
+    <div class="content">
+      <div class="row" style="align-items:flex-end;margin-bottom:22px">
+        <div><h1 style="margin:0;font-size:24px">Feed connectors</h1><div class="sub" style="margin-top:5px;font-size:13px">24 connectors · 18 ready · 6 drafts</div></div>
+        <div class="grow"></div><div class="btn">Import / Export</div><div class="btn primary"><svg class="i"><use href="#plus"/></svg>New connector</div>
+      </div>
+      <div class="stat-grid" style="margin-bottom:22px"><div class="stat" style="height:96px"></div><div class="stat"></div><div class="stat"></div><div class="stat"></div></div>
+      <div class="card" style="height:520px"></div>
+    </div>
+    <div class="scrim"></div>
+
+    <div class="modal" style="top:70px;width:640px">
+      <div class="modal-h">
+        <div><h2>New feed connector</h2><div class="sub" style="margin-top:4px;font-size:13px">Pick a type to get sensible defaults. You can change everything later.</div></div>
+        <svg class="i x"><use href="#x"/></svg>
+      </div>
+      <div class="modal-b">
+        <div class="field">
+          <label>Name <span class="req">*</span></label>
+          <div class="input focus">Zendesk Tickets<span style="width:1px;height:16px;background:var(--text);margin-left:-6px"></span></div>
+        </div>
+        <span class="pin" style="left:-10px;top:98px">1</span>
+
+        <div class="field">
+          <label>Connector type</label>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div class="card" style="padding:12px;border-color:var(--accent);background:var(--accent-soft);position:relative">
+              <div class="row" style="gap:8px"><svg class="i" style="color:var(--accent)"><use href="#code"/></svg><b style="font-size:13.5px">REST API</b><span class="checkbox on" style="margin-left:auto;border-radius:50%"><svg class="i sm" style="width:10px;height:10px;stroke-width:3"><use href="#check"/></svg></span></div>
+              <div class="sub" style="margin-top:6px">Poll a JSON/XML HTTP endpoint</div>
+            </div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#rss"/></svg><b style="font-size:13.5px">RSS / Atom</b></div><div class="sub" style="margin-top:6px">Subscribe to a syndication feed</div></div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#zap"/></svg><b style="font-size:13.5px">Webhook</b></div><div class="sub" style="margin-top:6px">Receive pushed events</div></div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#file"/></svg><b style="font-size:13.5px">CSV / File</b></div><div class="sub" style="margin-top:6px">Read a file from a URL or bucket</div></div>
+            <div class="card" style="padding:12px"><div class="row" style="gap:8px"><svg class="i" style="color:var(--muted)"><use href="#sparkle"/></svg><b style="font-size:13.5px">Custom</b></div><div class="sub" style="margin-top:6px">Start from a blank config</div></div>
+          </div>
+        </div>
+        <span class="pin" style="left:-10px;top:190px">2</span>
+
+        <div class="field">
+          <label>Endpoint / URL</label>
+          <div class="input"><span class="ph">https://api.example.com/v1/resource</span></div>
+          <div class="help">Optional for now. It's required before the connector counts as <i>Ready</i>.</div>
+        </div>
+
+        <div class="card" style="padding:13px 14px;display:flex;gap:12px;align-items:flex-start;background:var(--panel-alt)">
+          <span class="checkbox on" style="margin-top:2px"><svg class="i sm" style="width:11px;height:11px;stroke-width:3"><use href="#check"/></svg></span>
+          <div>
+            <div style="font-size:13.5px;font-weight:600">Add recommended REST API parameters</div>
+            <div class="row" style="gap:6px;margin-top:8px">
+              <span class="badge type mono">base_url</span><span class="badge type mono"><svg class="i sm" style="width:11px"><use href="#lock"/></svg>api_key</span><span class="badge type mono">timeout_ms</span>
+            </div>
+          </div>
+        </div>
+        <span class="pin" style="left:-10px;top:484px">3</span>
+      </div>
+      <div class="modal-f">
+        <span class="sub">Press <span class="kbd">⌘</span> <span class="kbd">↵</span> to create</span>
+        <div class="right"><div class="btn ghost">Cancel</div><div class="btn primary">Create connector</div></div>
+      </div>
+      <span class="pin" style="right:-10px;bottom:18px">4</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Name comes first.</b> Today “+ New App” silently creates <i>“New Feed Connector N”</i> and navigates away, which leaves orphan drafts behind. Validation is inline: required, ≤ 120 chars, and a duplicate-name warning that doesn't block.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Type cards</b> with a one-line description replace the bare dropdown. They're keyboard navigable as a radio group (arrow keys). The endpoint placeholder changes with the selected type.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Preset opt-in</b> reuses <code>src/lib/parameterPresets.ts</code>. It's hidden for <i>Custom</i>, which has no preset. Secret fields show a lock icon.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>One request:</b> <code>POST /api/connectors {name, connectorType, endpoint, applyPreset}</code> returns the full connector, then the app goes to <code>/connectors/:id</code>. On error the modal stays open with a message and the user's input is kept.</div></div>
+  </div>
+</section>

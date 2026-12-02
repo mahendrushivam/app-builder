@@ -1,0 +1,58 @@
+<section class="frame" id="f05">
+  <div class="frame-head"><span class="frame-id">MOCK 05</span><span class="frame-title">Connector detail: Downloads tab (download metrics)</span><span class="frame-ms">M5</span></div>
+  <div class="screen" style="height:1060px">
+    {{NAV:C}}
+    {{DETAILHEAD:Shopify Orders|<span class="badge ready"><span class="dot"></span>Ready</span>|<div class="avatar sm">S</div><span>Created by shivam on Nov 21 · Last edited 2 hours ago by <span style="color:var(--text)">priya</span></span>|<span class="save ok" style="margin-right:6px"><svg class="i sm ic"><use href="#check"/></svg>All changes saved</span>||active|412|34}}
+    <div class="content" style="padding-top:20px">
+      <div class="row" style="margin-bottom:16px">
+        <div class="seg"><span>7 days</span><span class="on">30 days</span><span>90 days</span><span>All time</span></div>
+        <div class="grow"></div>
+        <span class="sub">Times shown in your local timezone · Updated just now</span>
+        <div class="btn sm"><svg class="i sm"><use href="#download"/></svg>Export CSV</div>
+      </div>
+      <span class="pin" style="left:26px;top:262px">1</span>
+
+      <div class="stat-grid" style="margin-bottom:18px">
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#download"/></svg>Downloads</div><div class="val">128</div><div class="delta"><span class="up">▲ 18%</span> vs previous 30 days (108)</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#users"/></svg>Unique downloaders</div><div class="val">14</div><div class="delta">of 27 active users in the workspace</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#clock"/></svg>Last downloaded</div><div class="val txt">2 hours ago</div><div class="delta">by priya · build 8</div></div>
+        <div class="stat"><div class="lbl"><svg class="i sm"><use href="#package"/></svg>On latest build</div><div class="val">27%</div><div class="delta">34 of 128 downloads were build 8</div></div>
+      </div>
+      <span class="pin" style="left:26px;top:318px">2</span>
+
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:18px;margin-bottom:18px">
+        <div class="card">
+          <div class="card-h"><h3>Downloads per day</h3><span class="right sub">Nov 1 – Nov 30</span></div>
+          <div class="card-b" style="position:relative"><svg id="bars" width="800" height="230"></svg></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>By build</h3></div>
+          <div class="card-b" id="by-build" style="display:grid;gap:13px"></div>
+        </div>
+      </div>
+      <span class="pin" style="left:26px;top:440px">3</span>
+      <span class="pin" style="left:1250px;top:420px">4</span>
+
+      <div class="card" style="overflow:hidden">
+        <div class="card-h"><h3>Recent downloads</h3><span class="right lnk">See all 128<svg class="i sm"><use href="#arrow"/></svg></span></div>
+        <table class="t">
+          <thead><tr><th>User</th><th>Build</th><th>Package</th><th class="r">Size</th><th class="r">When</th></tr></thead>
+          <tbody>
+            <tr><td><div class="who"><div class="avatar sm a2">P</div>priya</div></td><td><span class="badge accent">build 8 · latest</span></td><td class="mono sub">shopify-orders-b8.zip</td><td class="r num">5.5 KB</td><td class="r sub">Nov 30, 1:42 PM</td></tr>
+            <tr><td><div class="who"><div class="avatar sm a3">A</div>alex</div></td><td><span class="badge type">build 7</span></td><td class="mono sub">shopify-orders-b7.zip</td><td class="r num">5.4 KB</td><td class="r sub">Nov 29, 6:05 PM</td></tr>
+            <tr><td><div class="who"><div class="avatar sm">S</div>shivam</div></td><td><span class="badge type">build 7</span></td><td class="mono sub">shopify-orders-b7.zip</td><td class="r num">5.4 KB</td><td class="r sub">Nov 29, 9:12 AM</td></tr>
+            <tr><td><div class="who"><div class="avatar sm a4">M</div>maria</div></td><td><span class="badge type">build 6</span></td><td class="mono sub">shopify-orders-b6.zip</td><td class="r num">5.2 KB</td><td class="r sub">Nov 27, 4:30 PM</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <span class="pin" style="left:26px;top:762px">5</span>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><span class="pin">1</span><div><b>Range selector</b> (7d / 30d / 90d / All) maps to <code>GET /api/connectors/:id/metrics/downloads?range=30d</code>. Days are bucketed server-side in the viewer's timezone (<code>&amp;tz=</code>). Export CSV downloads the raw events.</div></div>
+    <div class="n"><span class="pin">2</span><div><b>Four tiles</b>, all defined in the plan's metric glossary. <i>Downloads</i> counts every successful ZIP response. <i>Unique downloaders</i> is distinct users. The delta compares against the previous period of the same length.</div></div>
+    <div class="n"><span class="pin">3</span><div><b>Daily bar chart</b> (recharts, which already ships lazy-loaded). Days with zero downloads are filled server-side so gaps are visible. Uses the existing <code>CATEGORICAL</code> palette and has a tooltip on hover.</div></div>
+    <div class="n"><span class="pin">4</span><div><b>By build</b> shows whether people are still pulling older configs. It helps answer “did the team pick up the new endpoint?”</div></div>
+    <div class="n"><span class="pin">5</span><div><b>Recent downloads</b> are paginated with a cursor. The same events also appear in the Activity tab as “Downloaded ZIP (build N)”.</div></div>
+  </div>
+</section>
